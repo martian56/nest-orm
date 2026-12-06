@@ -1,16 +1,19 @@
-version = 1
+version = 2
 
 [[package]]
 source = "github.com/martian56/raven-mysql"
-version = "v0.3.1"
-hash = "sha256:0e65ba69ee31b00f2a76f669cf33cecf0ebecac757264557c2d400a12c9529d1"
+version = "v0.4.0"
+commit = "038489c9b48eddb7974d1e5ddbb159034abed277"
+hash = "sha256:82df4b0f30d096378995699d3f77295a136d96df21c42e8723f1353f3d9bc675"
 
 [[package]]
 source = "github.com/martian56/raven-postgres"
-version = "v0.4.0"
-hash = "sha256:77f3db8dca63e1770b25f0c4a749a0c4e2c7c754fc784fff2b27f636889be008"
+version = "v0.5.0"
+commit = "3a9b48d2d27bd2346f4b4fffaa7c4597979171e0"
+hash = "sha256:136a33927abbd4575ff4237495dd01a2305ce49031922db4db00b72cae0db2a7"
 
 [[package]]
 source = "github.com/martian56/raven-sqlite"
-version = "v0.3.0"
-hash = "sha256:08cc36247c3750cc951a587a2976c549f6c191f6bd1b5356d52f451df7ff6a20"
+version = "v0.4.0"
+commit = "399115f1ec6d8a491030645711d26a5ceaa247b3"
+hash = "sha256:996867582f4c13ea8b56425f2571fcc839ccd0a549853db060384eae6d33bd6b"
