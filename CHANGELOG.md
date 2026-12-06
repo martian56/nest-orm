@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 - 2026-12-06
+
+- Built and tested with Raven 3.9.0; requires Raven 3.9.0 or newer. Uses raven-mysql 0.4.0, raven-postgres 0.5.0 and raven-sqlite 0.4.0.
+
 ## 0.5.3 - 2026-11-23
 
 - A pooled Postgres connection survives an error from the caller's own code, such as a transaction body that returns `Err`. The pool used to close it and reconnect; under load that meant a new server process for every failed checkout.
