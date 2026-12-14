@@ -973,11 +973,8 @@ fun compile_conditions(
         } else if condition.operator == "RAW" {
             // A raw fragment with `?` placeholders, numbered for the dialect.
             var fragment = ""
-            var k = 0
             var next = 0
-            let text = condition.column
-            while k < text.length() {
-                let ch = text.substring(k, k + 1)
+            for ch in condition.column.chars() {
                 if ch == "?" {
                     if next >= condition.values.len() {
                         return Err(error_kind("nest", "where_raw has more ? placeholders than values"))
@@ -988,7 +985,6 @@ fun compile_conditions(
                 } else {
                     fragment = fragment.concat(ch)
                 }
-                k = k + 1
             }
             if next != condition.values.len() {
                 return Err(error_kind("nest", "where_raw has more values than ? placeholders"))
@@ -1053,11 +1049,11 @@ fun valid_identifier_segment(segment: str, allow_star: bool) -> bool {
     if allow_star and segment == "*" {
         return true
     }
-    if segment.length() == 0 {
+    if segment.byte_len() == 0 {
         return false
     }
     var i = 0
-    while i < segment.length() {
+    while i < segment.byte_len() {
         let byte = __str_byte_at(segment, i)
         let alpha = (byte >= 65 and byte <= 90) or (byte >= 97 and byte <= 122)
         let digit = byte >= 48 and byte <= 57

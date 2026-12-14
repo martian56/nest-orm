@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 - 2026-12-14
+
+- Built and tested with Raven 3.11.0; requires Raven 3.11.0 or newer. Uses raven-mysql 0.5.0, raven-postgres 0.6.0 and raven-sqlite 0.5.0.
+- Migration scripts split by byte offset, so non-ASCII text in a script no longer cuts statements short. `where_raw` walks its fragment by character.
+
 ## 0.6.0 - 2026-12-06
 
 - Built and tested with Raven 3.9.0; requires Raven 3.9.0 or newer. Uses raven-mysql 0.4.0, raven-postgres 0.5.0 and raven-sqlite 0.4.0.
