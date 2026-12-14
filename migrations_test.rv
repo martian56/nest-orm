@@ -162,3 +162,12 @@ fun test_split_statements_respects_quotes_comments_and_dollar_bodies() {
     assert_eq_int(split_statements("  ;  ; ").len(), 0)
     assert_eq_int(migration(1, "x").up("A; B;").up("C").up_statements.len(), 3)
 }
+
+fun test_split_statements_with_non_ascii_text() {
+    let sql = "INSERT INTO t VALUES ('café; naïve'); /* 日本; */ INSERT INTO t VALUES ($x$ü; ß$x$); SELECT 'ok'"
+    let parts = split_statements(sql)
+    assert_eq_int(parts.len(), 3)
+    assert_true(parts[0] == "INSERT INTO t VALUES ('café; naïve')")
+    assert_true(parts[1].ends_with("($x$ü; ß$x$)"))
+    assert_true(parts[2] == "SELECT 'ok'")
+}

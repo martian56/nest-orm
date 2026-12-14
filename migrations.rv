@@ -335,7 +335,7 @@ fun split_statements(sql: str) -> list[str] {
     let out: list[str] = []
     var start = 0
     var i = 0
-    let n = sql.length()
+    let n = sql.byte_len()
     while i < n {
         let c = __str_byte_at(sql, i)
         if c == 39 or c == 34 or c == 96 {
@@ -358,7 +358,7 @@ fun split_statements(sql: str) -> list[str] {
                 i = i + 1
             }
         } else if c == 47 and i + 1 < n and __str_byte_at(sql, i + 1) == 42 {
-            let close = sql.substring(i + 2, n).index_of("*/")
+            let close = sql.byte_slice(i + 2, n).byte_index_of("*/")
             i = n if close < 0 else i + 2 + close + 2
         } else if c == 36 {
             // A dollar-quote tag: $$ or $name$.
@@ -373,14 +373,14 @@ fun split_statements(sql: str) -> list[str] {
                 j = j + 1
             }
             if j < n and __str_byte_at(sql, j) == 36 {
-                let tag = sql.substring(i, j + 1)
-                let close = sql.substring(j + 1, n).index_of(tag)
-                i = n if close < 0 else j + 1 + close + tag.length()
+                let tag = sql.byte_slice(i, j + 1)
+                let close = sql.byte_slice(j + 1, n).byte_index_of(tag)
+                i = n if close < 0 else j + 1 + close + tag.byte_len()
             } else {
                 i = i + 1
             }
         } else if c == 59 {
-            let stmt = sql.substring(start, i).trim()
+            let stmt = sql.byte_slice(start, i).trim()
             if stmt != "" {
                 out.push(stmt)
             }
@@ -391,7 +391,7 @@ fun split_statements(sql: str) -> list[str] {
         }
     }
     if start < n {
-        let stmt = sql.substring(start, n).trim()
+        let stmt = sql.byte_slice(start, n).trim()
         if stmt != "" {
             out.push(stmt)
         }
