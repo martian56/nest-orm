@@ -2,7 +2,7 @@ from std.env import get_env_or, has_env
 from std.error import error_kind
 from "github.com/martian56/raven-postgres" import connect as connect_postgres
 from std.sync import Mutex, WaitGroup, sleep_millis
-from std.test import assert_eq_int, assert_eq_str, assert_true
+from std.test import assert_eq_int, assert_eq_str, assert_true, skip
 from "github.com/martian56/raven-sqlite" import Db as SqliteDb
 from "./lib" import (
     CompiledQuery,
@@ -240,7 +240,7 @@ fun pg_insert(p: Pool[Postgres], i: int, wg: WaitGroup) {
 
 fun test_pool_over_postgres_survives_errors_and_killed_backends() {
     if not has_env("NEST_POSTGRES_E2E") {
-        return
+        skip("set NEST_POSTGRES_E2E=1 to run against a PostgreSQL server")
     }
     let p = pg_pool(4)
     assert_true(p.run(raw_query("DROP TABLE IF EXISTS nest_pool", [], [], false)).is_ok())
@@ -283,7 +283,7 @@ fun backend_pid(p: Pool[Postgres]) -> str {
 
 fun test_application_error_in_a_postgres_transaction_keeps_the_connection() {
     if not has_env("NEST_POSTGRES_E2E") {
-        return
+        skip("set NEST_POSTGRES_E2E=1 to run against a PostgreSQL server")
     }
     let p = pg_pool(1)
     let pid = backend_pid(p)

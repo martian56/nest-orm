@@ -1,5 +1,5 @@
 from std.env import get_env_or, has_env
-from std.test import assert_eq_int, assert_eq_str, assert_true
+from std.test import assert_eq_int, assert_eq_str, assert_true, skip
 from "github.com/martian56/raven-postgres" import connect as connect_postgres
 from "./lib" import (
     Dialect,
@@ -131,7 +131,7 @@ impl FromRow for Item {
 
 fun test_postgres_extensions_end_to_end() {
     if not has_env("NEST_POSTGRES_E2E") {
-        return
+        skip("set NEST_POSTGRES_E2E=1 to run against a PostgreSQL server")
     }
     let port = get_env_or("NEST_POSTGRES_PORT", "55433").parse_int().unwrap_or(55433)
     let db = pool(

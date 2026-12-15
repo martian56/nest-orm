@@ -1,6 +1,6 @@
 from std.env import get_env_or, has_env
 import std.string
-from std.test import assert_eq_int, assert_eq_str, assert_msg, assert_true
+from std.test import assert_eq_int, assert_eq_str, assert_msg, assert_true, skip
 from "github.com/martian56/raven-mysql" import connect as connect_mysql
 from "github.com/martian56/raven-postgres" import connect as connect_postgres
 from std.error import error_kind
@@ -267,7 +267,7 @@ fun mysql_port() -> int {
 
 fun test_postgres_adapter_end_to_end() {
     if not has_env("NEST_POSTGRES_E2E") {
-        return
+        skip("set NEST_POSTGRES_E2E=1 to run against a PostgreSQL server")
     }
     let connection = must_result(
         connect_postgres(
@@ -341,7 +341,7 @@ fun test_postgres_adapter_end_to_end() {
 
 fun test_mysql_adapter_end_to_end() {
     if not has_env("NEST_MYSQL_E2E") {
-        return
+        skip("set NEST_MYSQL_E2E=1 to run against a MySQL server")
     }
     let connection = must_result(
         connect_mysql(
