@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 - 2026-12-16
+
+- Built and tested with Raven 3.14.0. Uses raven-mysql 0.8.0, raven-postgres 0.9.0 and raven-sqlite 0.8.0.
+- End-to-end tests call `std.test.skip` when `NEST_POSTGRES_E2E` or `NEST_MYSQL_E2E` is not set, so `rvpm test` reports them as skipped instead of passed.
+
 ## 0.9.0 - 2026-12-15
 
 - Built and tested with Raven 3.13.0. Uses raven-mysql 0.7.0, raven-postgres 0.8.0 and raven-sqlite 0.7.0. No code changes were needed.
