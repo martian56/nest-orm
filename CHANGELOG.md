@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 - 2026-12-16
+
+- Built and tested with Raven 3.15.0. Uses raven-mysql 0.9.0, raven-postgres 0.10.0 and raven-sqlite 0.9.0. No code changes were needed.
+
 ## 0.10.0 - 2026-12-16
 
 - Built and tested with Raven 3.14.0. Uses raven-mysql 0.8.0, raven-postgres 0.9.0 and raven-sqlite 0.8.0.
