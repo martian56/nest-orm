@@ -38,7 +38,7 @@ Add Nest to `rv.toml`:
 
 ```toml
 [dependencies]
-"github.com/martian56/nest-orm" = "v0.12.0"
+"github.com/martian56/nest-orm" = "v0.13.0"
 ```
 
 Nest 0.8.0 depends on raven-mysql `v0.6.0`, raven-postgres `v0.7.0` and raven-sqlite `v0.6.0`.
